@@ -1,0 +1,25 @@
+
+import java.util.*;
+
+class Main {
+    static List<String> resetShiftRoster(String[] roster,
+                                         String role) {
+        Arrays.fill(roster, role);
+        return Arrays.asList(roster);
+    }
+
+    public static void main(String[] args) {
+        String roster[] = {"Admin", "Staff", "Manager"};
+
+        List<String> list = resetShiftRoster(roster, "OPEN");
+
+        list.set(1, "CLOSED");
+        System.out.println(Arrays.toString(roster));
+
+        try {
+            list.add("New");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Add Not Allowed");
+        }
+    }
+}
