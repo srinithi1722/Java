@@ -1,0 +1,28 @@
+
+import java.util.Arrays;
+
+class Event {
+    String name;
+
+    Event(String name) {
+        this.name = name;
+    }
+}
+
+class Main {
+    static Event[] growQueue(Event[] current, int capacity) {
+        if (capacity < current.length)
+            throw new IllegalArgumentException();
+
+        return Arrays.copyOf(current, capacity);
+    }
+
+    public static void main(String[] args) {
+        Event e[] = {new Event("Login"), new Event("Logout")};
+
+        Event result[] = growQueue(e, 4);
+
+        System.out.println(result.length);
+        System.out.println(result[2]);
+    }
+}
