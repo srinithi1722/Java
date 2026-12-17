@@ -1,0 +1,17 @@
+
+import java.util.Arrays;
+
+class Main {
+    static int firstDiffIndex(byte[] a, byte[] b) {
+        // Returns first mismatch or -1 if identical.
+        // If one is a prefix, returns the shorter array's length.
+        return Arrays.mismatch(a, b);
+    }
+
+    public static void main(String[] args) {
+        byte a[] = {10, 20, 30};
+        byte b[] = {10, 25, 30};
+
+        System.out.println(firstDiffIndex(a, b));
+    }
+}
