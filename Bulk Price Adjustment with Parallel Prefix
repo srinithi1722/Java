@@ -1,0 +1,21 @@
+
+import java.util.Arrays;
+
+class Main {
+    static double[] computeDailyBalances(double capital, double[] factors) {
+        double result[] = factors.clone();
+
+        Arrays.parallelPrefix(result, (a, b) -> a * b);
+
+        Arrays.setAll(result, i -> capital * result[i]);
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        double f[] = {1.01, 0.99, 1.02};
+
+        System.out.println(Arrays.toString(
+            computeDailyBalances(1000, f)));
+    }
+}
